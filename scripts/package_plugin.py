@@ -16,4 +16,7 @@ with ZipFile(output, "w", ZIP_DEFLATED) as archive:
 with ZipFile(output) as archive:
     assert archive.testzip() is None
     assert set(archive.namelist()) == {"PasswordReset/" + name for name in files}
+    package = json.loads(archive.read("PasswordReset/package.json"))
+    if package.get("repository") != "https://github.com/sunim87/decky-password-reset":
+        raise SystemExit("Invalid DeckyHub repository in packaged package.json")
 print(output.name)
